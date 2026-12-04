@@ -12,8 +12,10 @@ const pool = new Pool({
 });
 
 
+
 async function init() {
   await pool.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
 }
+
 
 module.exports = { pool, init };
