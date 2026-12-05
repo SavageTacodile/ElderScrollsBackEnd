@@ -140,7 +140,7 @@ app.get(
      JOIN enrollments e ON e.course_id = c.id
      WHERE e.student_id = $1
      ORDER BY c.number`,
-      [studentID(req)],
+      [studentId(req)],
     );
     res.json(rows);
   }),
