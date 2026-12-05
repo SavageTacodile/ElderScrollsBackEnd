@@ -109,6 +109,42 @@ app.delete('/api/courses/:id', wrap(async (req, res) => {
   res.status(204).end();
 }));
 
+const studentId = (req) => (req.user && req.user.id) || 'demo-student';
+
+app.get('/api/schedule', wrap(async (req, res) => {
+  const { rows } await q(
+    `SELECT c.* FROM courses c
+     JOIN enrollments e ON e.course_id = c.id
+     WHERE e.student_id = $1
+     ORDER BY c.number`,
+    [studentID(req)]
+  );
+  res.json(rows);
+}));
+
+app.post('/api/schedule', wrap(async (req, res) => {
+  const courseId = Number(req.body.courseId);
+  if (!Number.isInteger(courseId))
+    return res.status(400).json({ error: 'courseId is required' });
+  const found = await q('SELECT 1 FROM courses WHERE id = $1', [courseId]);
+  if (!found.rows.length)
+    return res.status(404).json({ error: 'Course not found' });
+  await q(
+    `INSERT INTO enrollments (student_id, course_id)
+     VALUES ($1, $2) ON CONFLICT DO NOTHING`,
+    [studentId(req), courseId]
+  );
+  res.status(201).json({ ok: true });
+}));
+
+app.delete('/api/schedule/:courseId', wrap(async (req, res) => {
+  await q(
+    'DELETE FROM enrollments WHERE student_id = $1 AND course_id = $2',
+    [studentId(req), req.params.courseId]
+  );
+  res.status(204).end();
+}));
+
 //Errors
 app.use((err, _req, res, _next) => {
   if (err.code === '23505')
