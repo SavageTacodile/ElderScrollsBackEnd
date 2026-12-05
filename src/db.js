@@ -1,21 +1,15 @@
-const { Pool } = require('pg');
-const fs = require('fs');
-const path = require('path');
-
-
-
-
+const { Pool } = require("pg");
+const fs = require("fs");
+const path = require("path");
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DATABASE_SSL === 'true' ? { rejectUnauthorized: false } : false,
+  ssl:
+    process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: false } : false,
 });
 
-
-
 async function init() {
-  await pool.query(fs.readFileSync(path.join(__dirname, 'schema.sql'), 'utf8'));
+  await pool.query(fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8"));
 }
-
 
 module.exports = { pool, init };
