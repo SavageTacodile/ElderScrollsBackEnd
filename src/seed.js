@@ -66,7 +66,10 @@ async function seed() {
     );
   }
 
-  console.log("Seeded", demoUsers.length, "demo users and", courses.length, "courses.");
+  console.log(
+    courses.length,
+    "courses.",
+  );
   console.log("Demo credentials:");
   console.log("  Teachers: teacher1 / teacher123, teacher2 / teacher123");
   console.log("  Students: student1 / student123, student2 / student123");

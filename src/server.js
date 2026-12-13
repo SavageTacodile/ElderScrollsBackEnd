@@ -106,10 +106,10 @@ app.post(
         .status(400)
         .json({ error: "Password must be at least 6 characters" });
     }
-    if (role !== "student" && role !== "teacher") {
+    if (role !== "student") {
       return res
-        .status(400)
-        .json({ error: "Role must be either 'student' or 'teacher'" });
+        .status(403)
+        .json({error: "Only student accounts can be created here"});
     }
 
     const passwordHash = await bcrypt.hash(password, 10);

@@ -1,12 +1,10 @@
 const jwt = require("jsonwebtoken");
 
-const JWT_SECRET = process.env.JWT_SECRET || "dev-secret-change-me";
+const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_EXPIRES_IN = "7d";
 
-if (!process.env.JWT_SECRET) {
-  console.warn(
-    "Warning: JWT_SECRET is not set. Using fallback development secret; set JWT_SECRET in production.",
-  );
+if (!JWT_SECRET) {
+  throw new Error("JWT_SECRET is not set");
 }
 
 /**
