@@ -1,3 +1,4 @@
+require("./env");
 const { Pool } = require("pg");
 const fs = require("fs");
 const path = require("path");
@@ -8,6 +9,9 @@ const pool = new Pool({
     process.env.DATABASE_SSL === "true" ? { rejectUnauthorized: false } : false,
 });
 
+/**
+ * Initialize database tables and schema migrations from schema.sql.
+ */
 async function init() {
   await pool.query(fs.readFileSync(path.join(__dirname, "schema.sql"), "utf8"));
 }
